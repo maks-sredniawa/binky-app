@@ -63,9 +63,9 @@ the short list below of things that are open without being a phase.
   **internal** track. Production is a second, manual, environment-gated run.
 - ⚠️ **Three CI workflows have never run**, and none of them can until this merges — GitHub reads
   `release`, `schedule` and `workflow_dispatch` triggers from the **default branch** only. That is
-  `publish-play.yml`, `publish-play-production.yml`, and `ci.yml`'s nightly edge-to-edge matrix, which
-  was written against emulators no one here has (no local KVM). **Read the first run of each before
-  believing any of them works**; a workflow that has never run is a draft with good syntax.
+  `publish-play.yml`, `publish-play-production.yml`, and `ci.yml`'s scheduled edge-to-edge matrix,
+  which was written against emulators no one here has (no local KVM). **Read the first run of each
+  before believing any of them works**; a workflow that has never run is a draft with good syntax.
 - ~~**The listing follow-up, deliberately its own PR.**~~ **Folded into the Phase 10 PR and done
   2026-08-26**: nine locales × eight scenes, light, in `art/play-screenshots/`, with
   [`store-listing.md`](store-listing.md) and [`art/README.md`](../art/README.md) rewritten around

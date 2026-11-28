@@ -257,7 +257,8 @@ jobs:
   # timings are tuned to real hardware — an emulator is where they go flaky rather than fail. A
   # flaky check on every PR is a check people learn to re-run without reading, which is worse than
   # no check. The weekly schedule (live apps only) plus the Run workflow button keeps the coverage
-  # and keeps the merge path honest. Promote it to `pull_request` after a few steady weeks.
+  # and keeps the merge path honest. Promote it to `pull_request` after 20 consecutive green
+  # scheduled or dispatched runs.
   edge-to-edge:
     name: Edge-to-edge (API ${{ matrix.api-level }}, ${{ matrix.config }})
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -266,8 +267,8 @@ jobs:
     # go. The old shape put all four configurations of API 36 in a single job that was still going
     # after 13 minutes with no cell finished, against a 240-minute ceiling it would plausibly have
     # reached. Fanning out costs an emulator boot and a build per job — minutes are free on a public
-    # repository — and buys a wall clock a nightly can actually finish in, plus a red that names the
-    # configuration that broke instead of the API level that contained it.
+    # repository — and buys a wall clock a scheduled run can actually finish in, plus a red that
+    # names the configuration that broke instead of the API level that contained it.
     timeout-minutes: 90
     strategy:
       # Same reasoning as `instrumented`: the bottom of the matrix exists to answer "is this broken
@@ -346,8 +347,8 @@ jobs:
       # GitHub's storage endpoint, nothing the app or the driver did. Note *Create*: that is the
       # first API call, before a byte of the 71 files moves, so uploading less would not have
       # helped and neither would a longer timeout. A verdict this repository cannot influence must
-      # not be able to redden a nightly. Losing the artifact is already survivable — the step
-      # annotates, and `if-no-files-found: warn` means an empty directory only warns anyway.
+      # not be able to redden a scheduled run. Losing the artifact is already survivable — the
+      # step annotates, and `if-no-files-found: warn` means an empty directory only warns anyway.
       - name: Upload matrix
         if: always()
         continue-on-error: true
